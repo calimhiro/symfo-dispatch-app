@@ -1,0 +1,140 @@
+{% extends "@EasyAdmin/page/content.html.twig" %}
+
+{% block page_title %}
+    Tableau de bord - Administration
+{% endblock %}
+
+{% block ccontent_header_wrapper %}
+    <div class="content-header-wrapper">
+        <div class="content-header">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 w-100">
+                <div>
+                    <h1 class="content-header-title mb-0">Tableau de bord</h1>
+                    <p class="text-muted small mb-0">
+                        Pilotage de <strong>Dispatch App</strong> - Accès réservé aux comptes provisionnés.
+                    </p>
+                </div>
+                <div class="d-flex gap-2">
+                    {% if is_granted('ROLE_ADMIN') %}
+                        <a href="#"
+                           class="btn btn-primary btn-sm">
+                            Créer un utilisateur
+                        </a>
+                    {% endif %}
+                    <a href="{{ path('app_dashboard') }}" class="btn btn-outline-secondary btn-sm">
+                        Voir l'appli
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block main %}
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small text-uppercase fw-semibold">Utilisateurs actifs</div>
+                    <div class="fs-2 fw-bold mt-1">{{ active_users_count ?? '-' }}</div>
+                    <div class="text-muted small mt-1">
+                        {{ inactive_users_count ?? 0 }} compte(s) désactivé(s)
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small text-uppercase fw-semibold">Cours</div>
+                    <div class="fs-2 fw-bold mt-1">{{ courses_count ?? '-' }}</div>
+                    <div class="text-muted small mt-1">Module prévu à l'Étape 4</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small text-uppercase fw-semibold">Exercices</div>
+                    <div class="fs-2 fw-bold mt-1">{{ exercises_count ?? '-' }}</div>
+                    <div class="text-muted small mt-1">Module prévu à l'Étape 5</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="text-muted small text-uppercase fw-semibold">Articles &amp; ACK</div>
+                    <div class="fs-2 fw-bold mt-1">{{ articles_count ?? '-' }}</div>
+                    <div class="text-muted small mt-1">Module prévu à l'Étape 3</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-transparent fw-semibold">
+                    Actions rapides
+                </div>
+                <div class="card-body">
+                    <div class="list-group list-group-flush">
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <a href="#"
+                               class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0">
+                                <div>
+                                    <div class="fw-semibold">Gestion des utilisateurs</div>
+                                    <small class="text-muted">Créer, activer/désactiver et attribuer les rôles (Admin,
+                                        Formateur, Dispatcher, Bureau d'études)</small>
+                                </div>
+                                <span class="badge text-bg-dark">Admin</span>
+                            </a>
+                        {% endif %}
+
+                        <a href="{{ path('app_dashboard') }}"
+                           class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0">
+                            <div>
+                                <div class="fw-semibold">Portail opérationnel</div>
+                                <small class="text-muted">Retourner sur la vue utilisateur</small>
+                            </div>
+                            <span class="badge text-bg-light border text-dark">Webapp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-transparent fw-semibold">
+                    Rôles &amp; gouvernance
+                </div>
+                <div class="card-body small">
+                    <ul class="list-unstyled mb-3">
+                        <li class="mb-2">
+                            <span class="badge text-bg-danger me-1">Admin</span>
+                            Comptes, droits et supervision globale.
+                        </li>
+                        <li class="mb-2">
+                            <span class="badge text-bg-warning me-1">Formateur</span>
+                            Cours, exercices, corrections et réponses.
+                        </li>
+                        <li class="mb-2">
+                            <span class="badge text-bg-info me-1">Bureau d'études</span>
+                            Documentation technique et consignes.
+                        </li>
+                        <li class="mb-2">
+                            <span class="badge text-bg-success me-1">Dispatcher</span>
+                            Consultation, exercices et ACK des consignes.
+                        </li>
+                    </ul>
+                    <div class="alert alert-secondary mb-0 py-2">
+                        Aucune inscription publique n'est exposée : tout compte inactif est bloqué dès
+                        l'authentification.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

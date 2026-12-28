@@ -1,0 +1,115 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord - Dispatch App{% endblock %}
+
+{% block body %}
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a href="{{ path('app_dashboard') }}" class="navbar-brand fw-semibold">Dispatch App</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                    aria-controls="mainNav" aria-expanded="false" aria-label="Menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a href="{{ path('app_dashboard') }}" class="nav-link active">
+                            Accueil
+                        </a>
+                    </li>
+                    {# Liens à activer aux étapes suivantes #}
+                    <li class="nav-item"><a href="#" class="nav-link">Cours</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Exercices</a></li>
+                    <li class="nav-item"><a href="#" class="nav-link">Consignes &amp; Articles</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center gap-2">
+                    {% if is_granted('ROLE_ADMIN') or is_granted('ROLE_INSTRUCTOR') %}
+                        <a href="{{ path('admin') }}" class="btn btn-outline-light btn-sm">Administration</a>
+                    {% endif %}
+
+                    {% if app.user %}
+                        <span class="text-light small d-none d-md-inline">
+                            {{ app.user.firstName ?? app.user.userIdentifier }}
+                            {% if app.user.userRole is defined %}
+                                <span class="badge text-bg-secondary ms-1">{{ app.user.userRole.label }}</span>
+                            {% endif %}
+                        </span>
+                        <a href="{{ path('app_logout') }}" class="btn btn-sm btn-danger">Déconnexion</a>
+
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div>
+                <h1 class="h3 mb-1">Tableau de bord</h1>
+                <p class="text-muted mb-0">
+                    Bienvenue{% if app.user and app.user.firstName is defined %}, {{ app.user.firstName }}{% endif %}.
+                </p>
+            </div>
+
+            {% if is_granted('ROLE_ADMIN') %}
+                <a href="{{ path('admin') }}" class="btn btn-primary btn-sm">Gérer les utilisateurs</a>
+            {% endif %}
+        </div>
+
+        {% for label, messages in app.flashes%}
+            {% for message in messages %}
+                <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+                </div>
+            {% endfor %}
+        {% endfor %}
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start justify-content-between mb-2">
+                            <h2 class="h6 fw-semibold mb-0">Cours Dispatch</h2>
+                            <span class="badge text-bg-light border">Étape 4</span>
+                        </div>
+                        <p class="text-muted mb-0 small">
+                            Sections hiérarchiques (1., 1.1, 2.1.1...), texte riche et schémas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start justify-content-between mb-2">
+                            <h2 class="h6 fw-semibold mb-0">Exercices &amp; Discussions</h2>
+                            <span class="badge text-bg-light border">Étape 5</span>
+                        </div>
+                        <p class="text-muted mb-0 small">
+                            Cas pratiques, questions des dispatchers et corrections du formateur.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex align-items-start justify-content-between mb-2">
+                            <h2 class="h6 fw-semibold mb-0">Articles &amp; ACK</h2>
+                            <span class="badge text-bg-light border">Étape 3</span>
+                        </div>
+                        <p class="text-muted mb-0 small">
+                            Consignes opérationnelles, catégories et accusés de réception.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

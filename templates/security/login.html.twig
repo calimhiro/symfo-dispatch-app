@@ -1,0 +1,81 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion - Dispatch App{% endblock %}
+
+{% block body %}
+    <div class="container min-vh-100 d-flex justify-content-center align-items-center py-4">
+        <div class="w-100" style="max-width: 420px;">
+            <div class="text-center mb-4">
+                <span class="badge text-bg-dark mb-2">Flight Ops</span>
+                <h1 class="h4 fw-semibold mb-1">Dispatch App</h1>
+                <p class="text-muted small mb-0">Accès réservé aux comptes créés par l'administration</p>
+            </div>
+
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    {% if error %}
+                        <div class="alert alert-danger py-2 small" role="alert">
+                            {{ error.messageKey|trans(error.messageData, 'security') }}
+                        </div>
+                    {% endif %}
+
+                    {% if app.user %}
+                        <div class="alert alert-info py-2 small" role="alert">
+                            Connecté en tant que <strong>{{ app.user.userIdentifier }}</strong>.
+                            <a href="{{ path("app_dashboard") }}" class="alert-link ms-1">Tableau de bord</a>
+                        </div>
+                    {% endif %}
+
+                    <form method="post" action="{{ path("app_login") }}" novalidate>
+                        <div class="mb-3">
+                            <label for="inputEmail" class="form-label">Adresse e-mail</label>
+                            <input
+                                type="email"
+                                value="{{ last_username }}"
+                                name="_username"
+                                id="inputEmail"
+                                class="form-control"
+                                autocomplete="email"
+                                required
+                                autofocus
+                            >
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputPassword" class="form-control">Mot de passe</label>
+                            <input
+                                type="password"
+                                name="_password"
+                                id="inputPassword"
+                                class="form-control"
+                                autocomplete="current-password"
+                                required
+                            >
+                        </div>
+
+                        <input type="hidden" name="_csrf_token" data-controller="csrf-protection"
+                               value="{{ csrf_token('authenticate') }}">
+
+                        {#
+                        Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
+                        See https://symfony.com/doc/current/security/remember_me.html
+
+                        <div class="checkbox mb-3">
+                            <input type="checkbox" name="_remember_me" id="_remember_me">
+                            <label for="_remember_me">Remember me</label>
+                        </div>
+                        #}
+
+                        <div class="d-grid">
+                            <button class="btn btn-primary" type="submit">Se connecter</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <p class="text-center text-muted small mt-3 mb-0">
+                Besoin d'un accès ? Contactez un administrateur
+            </p>
+        </div>
+    </div>
+{% endblock %}
